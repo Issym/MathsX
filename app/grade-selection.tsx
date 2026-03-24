@@ -1,37 +1,33 @@
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useAppContext } from '../../context/AppContext';
+import { useAppContext } from '../context/AppContext';
+import { Grade } from '../types';
 
-const goals = [
-  'Improve my maths marks',
-  'Prepare for exams',
-  'Understand topics better',
-  'Build confidence in maths',
-];
+const grades = ['Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'];
 
-export default function GoalSelectionScreen() {
+export default function GradeSelectionScreen() {
   const router = useRouter();
-  const { setGoal } = useAppContext();
+  const { setGrade } = useAppContext();
 
-  const handleSelectGoal = (goal: string) => {
-    setGoal(goal);
-    router.push('/diagnostic-intro');
+  const handleSelectGrade = (grade: Grade) => {
+    setGrade(grade);
+    router.push('/goal-selection');
   };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>What do you want to achieve?</Text>
+      <Text style={styles.title}>Choose Your Grade</Text>
       <Text style={styles.subtitle}>
-        Choose your main goal so MathsX can personalise your journey.
+        Select your current grade level to continue.
       </Text>
 
-      {goals.map((goal) => (
+      {grades.map((grade) => (
         <Pressable
-          key={goal}
+          key={grade}
           style={styles.card}
-          onPress={() => handleSelectGoal(goal)}
+          onPress={() => handleSelectGrade(grade)}
         >
-          <Text style={styles.cardText}>{goal}</Text>
+          <Text style={styles.cardText}>{grade}</Text>
         </Pressable>
       ))}
     </View>
@@ -46,7 +42,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
-    fontSize: 28,
+    fontSize: 30,
     fontWeight: 'bold',
     color: '#FFFFFF',
     textAlign: 'center',
@@ -66,7 +62,7 @@ const styles = StyleSheet.create({
   },
   cardText: {
     color: '#FFFFFF',
-    fontSize: 17,
+    fontSize: 18,
     fontWeight: '600',
     textAlign: 'center',
   },

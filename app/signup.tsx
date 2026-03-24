@@ -1,18 +1,36 @@
-import { View, Text, TextInput, StyleSheet, Pressable, ScrollView } from 'react-native';
+import { Text, TextInput, StyleSheet, Pressable, ScrollView } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
+import { useAppContext } from '../context/AppContext';
 
-export default function LoginScreen() {
+export default function SignUpScreen() {
   const router = useRouter();
-  const [email, setEmail] = useState('');
+  const { setFullName, setEmail } = useAppContext();
+
+  const [fullName, setFullNameInput] = useState('');
+  const [email, setEmailInput] = useState('');
   const [password, setPassword] = useState('');
+
+  const handleSignUp = () => {
+    setFullName(fullName);
+    setEmail(email);
+    router.push('/login');
+  };
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title}>Log In</Text>
+      <Text style={styles.title}>Create Account</Text>
       <Text style={styles.subtitle}>
-        Welcome back. Continue your MathsX journey.
+        Sign up to begin your personalised MathsX learning journey.
       </Text>
+
+      <TextInput
+        style={styles.input}
+        placeholder="Full Name"
+        placeholderTextColor="#94A3B8"
+        value={fullName}
+        onChangeText={setFullNameInput}
+      />
 
       <TextInput
         style={styles.input}
@@ -21,7 +39,7 @@ export default function LoginScreen() {
         keyboardType="email-address"
         autoCapitalize="none"
         value={email}
-        onChangeText={setEmail}
+        onChangeText={setEmailInput}
       />
 
       <TextInput
@@ -33,12 +51,12 @@ export default function LoginScreen() {
         onChangeText={setPassword}
       />
 
-      <Pressable style={styles.button} onPress={() => router.push('/grade-selection')}>
-        <Text style={styles.buttonText}>Log In</Text>
+      <Pressable style={styles.button} onPress={handleSignUp}>
+        <Text style={styles.buttonText}>Sign Up</Text>
       </Pressable>
 
-      <Pressable onPress={() => router.push('/signup')}>
-        <Text style={styles.link}>Don’t have an account? Sign Up</Text>
+      <Pressable onPress={() => router.push('/login')}>
+        <Text style={styles.link}>Already have an account? Log In</Text>
       </Pressable>
     </ScrollView>
   );

@@ -1,32 +1,37 @@
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useAppContext } from '../../context/AppContext';
+import { useAppContext } from '../context/AppContext';
 
-const grades = ['Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'];
+const goals = [
+  'Improve my maths marks',
+  'Prepare for exams',
+  'Understand topics better',
+  'Build confidence in maths',
+];
 
-export default function GradeSelectionScreen() {
+export default function GoalSelectionScreen() {
   const router = useRouter();
-  const { setGrade } = useAppContext();
+  const { setGoal } = useAppContext();
 
-  const handleSelectGrade = (grade: string) => {
-    setGrade(grade);
-    router.push('/goal-selection');
+  const handleSelectGoal = (goal: string) => {
+    setGoal(goal);
+    router.push('/diagnostic-intro');
   };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Choose Your Grade</Text>
+      <Text style={styles.title}>What do you want to achieve?</Text>
       <Text style={styles.subtitle}>
-        Select your current grade level to continue.
+        Choose your main goal so MathsX can personalise your journey.
       </Text>
 
-      {grades.map((grade) => (
+      {goals.map((goal) => (
         <Pressable
-          key={grade}
+          key={goal}
           style={styles.card}
-          onPress={() => handleSelectGrade(grade)}
+          onPress={() => handleSelectGoal(goal)}
         >
-          <Text style={styles.cardText}>{grade}</Text>
+          <Text style={styles.cardText}>{goal}</Text>
         </Pressable>
       ))}
     </View>
@@ -41,7 +46,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
-    fontSize: 30,
+    fontSize: 28,
     fontWeight: 'bold',
     color: '#FFFFFF',
     textAlign: 'center',
@@ -61,7 +66,7 @@ const styles = StyleSheet.create({
   },
   cardText: {
     color: '#FFFFFF',
-    fontSize: 18,
+    fontSize: 17,
     fontWeight: '600',
     textAlign: 'center',
   },

@@ -1,32 +1,23 @@
 import React, { createContext, useContext, useMemo, useState, ReactNode } from 'react';
-
-type LearnerProfile = {
-  fullName: string;
-  email: string;
-  grade: string;
-  goal: string;
-  diagnosticLevel: string;
-  reminderTime: string;
-};
+import { Goal, Grade, LearnerProfile } from '../types';
 
 type AppContextType = {
   profile: LearnerProfile;
-  setFullName: (name: string) => void;
-  setEmail: (email: string) => void;
-  setGrade: (grade: string) => void;
-  setGoal: (goal: string) => void;
-  setDiagnosticLevel: (level: string) => void;
-  setReminderTime: (time: string) => void;
-  resetProfile: () => void;
+  setFullName: (value: string) => void;
+  setEmail: (value: string) => void;
+  setGrade: (value: Grade) => void;
+  setGoal: (value: Goal) => void;
+  setReminderTime: (value: string) => void;
 };
 
 const defaultProfile: LearnerProfile = {
-  fullName: '',
+  fullName: 'Learner',
   email: '',
-  grade: '',
-  goal: '',
-  diagnosticLevel: '',
-  reminderTime: '',
+  grade: 'Grade 10',
+  goal: 'Improve my maths marks',
+  streak: 7,
+  averageScore: 82,
+  reminderTime: '18:00',
 };
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -34,33 +25,20 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 export function AppProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<LearnerProfile>(defaultProfile);
 
-  const setFullName = (name: string) => {
-    setProfile((prev) => ({ ...prev, fullName: name }));
-  };
+  const setFullName = (value: string) =>
+    setProfile((prev) => ({ ...prev, fullName: value }));
 
-  const setEmail = (email: string) => {
-    setProfile((prev) => ({ ...prev, email }));
-  };
+  const setEmail = (value: string) =>
+    setProfile((prev) => ({ ...prev, email: value }));
 
-  const setGrade = (grade: string) => {
-    setProfile((prev) => ({ ...prev, grade }));
-  };
+  const setGrade = (value: Grade) =>
+    setProfile((prev) => ({ ...prev, grade: value }));
 
-  const setGoal = (goal: string) => {
-    setProfile((prev) => ({ ...prev, goal }));
-  };
+  const setGoal = (value: Goal) =>
+    setProfile((prev) => ({ ...prev, goal: value }));
 
-  const setDiagnosticLevel = (level: string) => {
-    setProfile((prev) => ({ ...prev, diagnosticLevel: level }));
-  };
-
-  const setReminderTime = (time: string) => {
-    setProfile((prev) => ({ ...prev, reminderTime: time }));
-  };
-
-  const resetProfile = () => {
-    setProfile(defaultProfile);
-  };
+  const setReminderTime = (value: string) =>
+    setProfile((prev) => ({ ...prev, reminderTime: value }));
 
   const value = useMemo(
     () => ({
@@ -69,9 +47,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setEmail,
       setGrade,
       setGoal,
-      setDiagnosticLevel,
       setReminderTime,
-      resetProfile,
     }),
     [profile]
   );
@@ -81,10 +57,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
 export function useAppContext() {
   const context = useContext(AppContext);
-
-  if (!context) {
-    throw new Error('useAppContext must be used inside AppProvider');
-  }
-
+  if (!context) throw new Error('useAppContext must be used inside AppProvider');
   return context;
 }
