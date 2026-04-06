@@ -1,87 +1,157 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { useRouter } from 'expo-router';
-import PrimaryButton from '../components/ui/PrimaryButton';
-import { colors, spacing } from '../constants/theme';
+import React, { createContext, useContext, useState } from 'react'; 
 
-export default function WelcomeScreen() {
-  const router = useRouter();
+import { AppContextType, Grade, LearnerProfile } from '../types'; 
 
-  return (
-    <View style={styles.container}>
-      <Text style={styles.logo}>
-        Maths<Text style={styles.logoX}>X</Text>
-      </Text>
+ 
 
-      <Text style={styles.title}>Welcome to MathsX</Text>
-      <Text style={styles.subtitle}>
-        Your Mathematics Learning Programme
-      </Text>
-      <Text style={styles.subtext}>
-        Structured. Stepwise. Results-driven.
-      </Text>
+const defaultProfile: LearnerProfile = { 
 
-      <View style={styles.buttons}>
-        <PrimaryButton label="Get Started" onPress={() => router.push('/signup')} />
-      </View>
+  fullName: 'Learner', 
 
-      <Text style={styles.login} onPress={() => router.push('/login')}>
-        I already have an account
-      </Text>
+  email: 'learner@mathsx.app', 
 
-      <Text style={styles.footer}>Proudly made for South African learners</Text>
-    </View>
-  );
-}
+  grade: 'Grade 10', 
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.navy,
-    padding: spacing.lg,
-    justifyContent: 'center',
-  },
-  logo: {
-    color: colors.white,
-    fontSize: 46,
-    fontWeight: '800',
-    textAlign: 'center',
-    marginBottom: spacing.xl,
-  },
-  logoX: {
-    color: colors.gold,
-  },
-  title: {
-    color: colors.white,
-    fontSize: 40,
-    fontWeight: '800',
-    textAlign: 'center',
-    marginBottom: spacing.sm,
-  },
-  subtitle: {
-    color: colors.gold,
-    fontSize: 18,
-    fontWeight: '700',
-    textAlign: 'center',
-    marginBottom: spacing.sm,
-  },
-  subtext: {
-    color: '#CBD5E1',
-    fontSize: 16,
-    textAlign: 'center',
-    marginBottom: 50,
-  },
-  buttons: {
-    marginBottom: spacing.lg,
-  },
-  login: {
-    color: colors.white,
-    textAlign: 'center',
-    fontSize: 16,
-    marginBottom: 50,
-  },
-  footer: {
-    color: '#CBD5E1',
-    textAlign: 'center',
-    fontSize: 14,
-  },
-});
+  streak: 5, 
+
+  averageScore: 72, 
+
+  goal: 'Improve my maths performance', 
+
+}; 
+
+ 
+
+const AppContext = createContext<AppContextType | undefined>(undefined); 
+
+ 
+
+export function AppProvider({ children }: { children: React.ReactNode }) { 
+
+  const [profile, setProfile] = useState<LearnerProfile>(defaultProfile); 
+
+  const [weakTopics, setWeakTopics] = useState<string[]>([]); 
+
+  const [revisionMode, setRevisionMode] = useState(false); 
+
+ 
+
+  const setFullName = (value: string) => { 
+
+    setProfile((prev) => ({ ...prev, fullName: value })); 
+
+  }; 
+
+ 
+
+  const setEmail = (value: string) => { 
+
+    setProfile((prev) => ({ ...prev, email: value })); 
+
+  }; 
+
+ 
+
+  const setGrade = (value: Grade) => { 
+
+    setProfile((prev) => ({ ...prev, grade: value })); 
+
+  }; 
+
+ 
+
+  const setGoal = (value: string) => { 
+
+    setProfile((prev) => ({ ...prev, goal: value })); 
+
+  }; 
+
+ 
+
+  const addWeakTopic = (topic: string) => { 
+
+    setWeakTopics((prev) => (prev.includes(topic) ? prev : [...prev, topic])); 
+
+  }; 
+
+ 
+
+  const clearWeakTopics = () => { 
+
+    setWeakTopics([]); 
+
+  }; 
+
+ 
+
+  const startRevision = () => { 
+
+    setRevisionMode(true); 
+
+  }; 
+
+ 
+
+  const stopRevision = () => { 
+
+    setRevisionMode(false); 
+
+  }; 
+
+ 
+
+  return ( 
+
+    <AppContext.Provider 
+
+      value={{ 
+
+        profile, 
+
+        weakTopics, 
+
+        revisionMode, 
+
+        setFullName, 
+
+        setEmail, 
+
+        setGrade, 
+
+        setGoal, 
+
+        addWeakTopic, 
+
+        clearWeakTopics, 
+
+        startRevision, 
+
+        stopRevision, 
+
+      }} 
+
+    > 
+
+      {children} 
+
+    </AppContext.Provider> 
+
+  ); 
+
+} 
+
+ 
+
+export function useAppContext() { 
+
+  const context = useContext(AppContext); 
+
+  if (!context) { 
+
+    throw new Error('useAppContext must be used inside AppProvider'); 
+
+  } 
+
+  return context; 
+
+} 

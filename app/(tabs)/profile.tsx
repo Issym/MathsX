@@ -1,96 +1,277 @@
-import { Text, StyleSheet, Pressable, ScrollView, View } from 'react-native';
-import { useRouter } from 'expo-router';
-import { useAppContext } from '../../context/AppContext';
+import { ScrollView, StyleSheet, Text, View } from 'react-native'; 
 
-export default function ProfileScreen() {
-  const router = useRouter();
-  const { profile } = useAppContext();
+import { colors, spacing, radius } from '../../constants/theme'; 
 
-  return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title}>My Profile</Text>
-      <Text style={styles.subtitle}>Manage your MathsX account.</Text>
+import { useAppContext } from '../../context/AppContext'; 
 
-      <View style={styles.card}>
-        <Text style={styles.label}>Name</Text>
-        <Text style={styles.value}>{profile.fullName || 'Not set yet'}</Text>
-      </View>
+ 
 
-      <View style={styles.card}>
-        <Text style={styles.label}>Email</Text>
-        <Text style={styles.value}>{profile.email || 'Not set yet'}</Text>
-      </View>
+export default function ProfileScreen() { 
 
-      <View style={styles.card}>
-        <Text style={styles.label}>Grade</Text>
-        <Text style={styles.value}>{profile.grade || 'Not set yet'}</Text>
-      </View>
+  const { profile } = useAppContext(); 
 
-      <View style={styles.card}>
-        <Text style={styles.label}>Goal</Text>
-        <Text style={styles.value}>{profile.goal || 'Not set yet'}</Text>
-      </View>
+ 
 
-      <View style={styles.card}>
-        <Text style={styles.label}>Diagnostic Level</Text>
-        <Text style={styles.value}>
-          {profile.diagnosticLevel || 'Not set yet'}
-        </Text>
-      </View>
+  return ( 
 
-      <Pressable style={styles.button} onPress={() => router.push('/reminder-time')}>
-        <Text style={styles.buttonText}>Set Reminder Time</Text>
-      </Pressable>
-    </ScrollView>
-  );
-}
+    <ScrollView style={styles.container} contentContainerStyle={styles.content}> 
 
-const styles = StyleSheet.create({
-  container: {
-    flexGrow: 1,
-    backgroundColor: '#111827',
-    padding: 24,
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 30,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
-    textAlign: 'center',
-    marginBottom: 8,
-  },
-  subtitle: {
-    fontSize: 16,
-    color: '#CBD5E1',
-    textAlign: 'center',
-    marginBottom: 28,
-  },
-  card: {
-    backgroundColor: '#1E293B',
-    padding: 18,
-    borderRadius: 16,
-    marginBottom: 14,
-  },
-  label: {
-    color: '#94A3B8',
-    fontSize: 14,
-    marginBottom: 6,
-  },
-  value: {
-    color: '#FFFFFF',
-    fontSize: 18,
-    fontWeight: '600',
-  },
-  button: {
-    backgroundColor: '#2563EB',
-    padding: 16,
-    borderRadius: 14,
-    alignItems: 'center',
-    marginTop: 18,
-  },
-  buttonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '700',
-  },
-});
+      <Text style={styles.title}>My Profile</Text> 
+
+      <Text style={styles.subtitle}> 
+
+        Learner identity, preferences, and platform summary. 
+
+      </Text> 
+
+ 
+
+      <View style={styles.heroCard}> 
+
+        <Text style={styles.heroName}>{profile.fullName}</Text> 
+
+        <Text style={styles.heroGrade}>{profile.grade}</Text> 
+
+        <Text style={styles.heroTag}> 
+
+          MathsX Learner Profile 
+
+        </Text> 
+
+      </View> 
+
+ 
+
+      <View style={styles.card}> 
+
+        <Text style={styles.cardTitle}>Learner Information</Text> 
+
+        <Text style={styles.infoItem}>Name: {profile.fullName}</Text> 
+
+        <Text style={styles.infoItem}>Current Grade: {profile.grade}</Text> 
+
+        <Text style={styles.infoItem}>Average Score: {profile.averageScore}%</Text> 
+
+        <Text style={styles.infoItem}>Current Streak: {profile.streak} days</Text> 
+
+      </View> 
+
+ 
+
+      <View style={styles.card}> 
+
+        <Text style={styles.cardTitle}>Learning Preferences</Text> 
+
+        <Text style={styles.infoItem}>Primary Goal: Improve maths performance</Text> 
+
+        <Text style={styles.infoItem}>Current Mode: Structured learning + revision</Text> 
+
+        <Text style={styles.infoItem}>Reminder Schedule: Active</Text> 
+
+      </View> 
+
+ 
+
+      <View style={styles.card}> 
+
+        <Text style={styles.cardTitle}>Platform Summary</Text> 
+
+        <Text style={styles.summaryText}> 
+
+          MathsX is built to guide learners from diagnosis to mastery through 
+
+          structured lessons, adaptive practice, revision, and exam preparation. 
+
+        </Text> 
+
+      </View> 
+
+ 
+
+      <View style={styles.aboutCard}> 
+
+        <Text style={styles.aboutTitle}>About MathsX</Text> 
+
+        <Text style={styles.aboutText}> 
+
+          MathsX is a CAPS-aligned mathematics learning platform designed for 
+
+          Grades 9–12. It combines curriculum structure, teaching flow, 
+
+          practice, exam readiness, and learner analytics in one unified system. 
+
+        </Text> 
+
+      </View> 
+
+    </ScrollView> 
+
+  ); 
+
+} 
+
+ 
+
+const styles = StyleSheet.create({ 
+
+  container: { 
+
+    flex: 1, 
+
+    backgroundColor: colors.background, 
+
+  }, 
+
+  content: { 
+
+    padding: spacing.md, 
+
+  }, 
+
+  title: { 
+
+    color: colors.text, 
+
+    fontSize: 28, 
+
+    fontWeight: '900', 
+
+    marginBottom: spacing.sm, 
+
+  }, 
+
+  subtitle: { 
+
+    color: colors.muted, 
+
+    fontSize: 15, 
+
+    lineHeight: 22, 
+
+    marginBottom: spacing.lg, 
+
+  }, 
+
+  heroCard: { 
+
+    backgroundColor: colors.surface, 
+
+    borderRadius: radius.md, 
+
+    padding: spacing.md, 
+
+    marginBottom: spacing.md, 
+
+  }, 
+
+  heroName: { 
+
+    color: colors.text, 
+
+    fontSize: 26, 
+
+    fontWeight: '900', 
+
+    marginBottom: 6, 
+
+  }, 
+
+  heroGrade: { 
+
+    color: colors.royalBlue, 
+
+    fontSize: 16, 
+
+    fontWeight: '800', 
+
+    marginBottom: 6, 
+
+  }, 
+
+  heroTag: { 
+
+    color: colors.muted, 
+
+    fontSize: 14, 
+
+    fontWeight: '600', 
+
+  }, 
+
+  card: { 
+
+    backgroundColor: colors.surface, 
+
+    borderRadius: radius.md, 
+
+    padding: spacing.md, 
+
+    marginBottom: spacing.md, 
+
+  }, 
+
+  cardTitle: { 
+
+    color: colors.text, 
+
+    fontSize: 18, 
+
+    fontWeight: '800', 
+
+    marginBottom: spacing.sm, 
+
+  }, 
+
+  infoItem: { 
+
+    color: colors.text, 
+
+    fontSize: 15, 
+
+    lineHeight: 24, 
+
+  }, 
+
+  summaryText: { 
+
+    color: colors.text, 
+
+    fontSize: 15, 
+
+    lineHeight: 24, 
+
+  }, 
+
+  aboutCard: { 
+
+    backgroundColor: '#EEF2FF', 
+
+    borderRadius: radius.md, 
+
+    padding: spacing.md, 
+
+  }, 
+
+  aboutTitle: { 
+
+    color: colors.text, 
+
+    fontSize: 18, 
+
+    fontWeight: '800', 
+
+    marginBottom: spacing.sm, 
+
+  }, 
+
+  aboutText: { 
+
+    color: colors.text, 
+
+    fontSize: 15, 
+
+    lineHeight: 24, 
+
+  }, 
+
+}); 
