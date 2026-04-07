@@ -6,7 +6,7 @@ import { useRouter } from 'expo-router';
 
 import { colors, spacing, radius } from '../../constants/theme'; 
 
-import { grade10Exam } from '../../data/exams/grade10Exam'; 
+import { grade10Exam } from '../../data/exams/grade10ExamData'; 
 
  
 
